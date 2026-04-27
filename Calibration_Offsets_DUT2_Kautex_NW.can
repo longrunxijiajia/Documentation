@@ -1,0 +1,264 @@
+/*@!Encoding:1252*/
+includes
+{
+  
+}
+
+on prestart 
+{
+  @sysvarMember::DUT2::Analog_Data::Pressure.Res_Pressure_Offset    = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Res_Pres_Offset", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Pressure.Gal_Pressuere_Offset   = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Gal_Pres_Offset", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Pressure.Volume_flow_Offset     = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Volumeflow_Offset", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Temperature.Motor_Temp_Offset   = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Motor_Temp_Offset", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Temperature.Comp_Temp_Offset    = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Comp_Temp_Offset",  -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Temperature.Res_Temp_Offset     = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Res_Temp_Offset", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Analog_Data::Humidity.Res_Humidity_Offset    = getProfileFloat("DUT2_SectionForMeasuredValues",  "DUT2_Res_Hum_Offset",  -1, "myINIfileNeW");
+
+  @sysvarMember::DUT2::Control::Motor.Motor_Temperature_Limit_Max   = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Motor_Temperature_Limit_Max", -1, "myINIfileNeW");  
+  @sysvarMember::DUT2::Control::Motor.Comp_Temperature_Limit_Max    = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Comp_Temperature_Limit_Max", -1, "myINIfileNeW"); 
+  @sysvarMember::DUT2::Control::Motor.ECU_Temperature_Limit_Max     = getProfileFloat("DUT2_SectionForControlValues", "DUT2_ECU_Temperature_Limit_Max", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Mosfet_Temperature_Limit_Max  = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Mosfet_Temperature_Limit_Max", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.System_Temperature_Limit_Max  = getProfileFloat("DUT2_SectionForControlValues", "DUT2_System_Temperature_Limit_Max", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Gate_Temperature_Limit_Max    = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Gate_Temperature_Limit_Max", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Motor_Temperature_Limit_Min   = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Motor_Temperature_Limit_Min", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Comp_Temperature_Limit_Min    = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Comp_Temperature_Limit_Min", -1, "myINIfileNeW"); 
+  @sysvarMember::DUT2::Control::Motor.ECU_Temperature_Limit_Min     = getProfileFloat("DUT2_SectionForControlValues", "DUT2_ECU_Temperature_Limit_Min", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Mosfet_Temperature_Limit_Min  = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Mosfet_Temperature_Limit_Min", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.System_Temperature_Limit_Min  = getProfileFloat("DUT2_SectionForControlValues", "DUT2_System_Temperature_Limit_Min", -1, "myINIfileNeW");
+  @sysvarMember::DUT2::Control::Motor.Gate_Temperature_Limit_Min    = getProfileFloat("DUT2_SectionForControlValues", "DUT2_Gate_Temperature_Limit_Min", -1, "myINIfileNeW");
+
+  @sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_1        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage1_Initial_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_2        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage1_Final_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage2_Preassure_1        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage2_Initial_Preassure",- 1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage2_Preassure_2        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage2_Final_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage3_Preassure_1        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage3_Initial_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage3_Preassure_2        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage3_Final_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage4_Preassure_1        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage4_Initial_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage4_Preassure_2        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage4_Final_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage5_Preassure_1        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage5_Initial_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage5_Preassure_2        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage5_Final_Preassure", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Full_Iterations           = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_total_iterations",  -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage1_Iterations         = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage1_Iterations", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage2_Interations        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage2_Iterations", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage3_Interations        = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage3_Iterations", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage4_Iterations         = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage4_Iterations", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Stage5_Iterations         = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_Stage5_Iterations", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Filling_Time          = getProfileFloat("DUT2_SectionForTestcasesValues",  "DUT2_Max_Filling_Time", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.wait_time                 = getProfileFloat("DUT2_SectionForTestcasesValues", "DUT2_wait_time", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Preassure_Drop_Max        = getProfileFloat("DUT2_SectionForTestcasesValues",  "DUT2_Preassure_Drop_Max", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Exhaust_Time_Max          = getProfileFloat("DUT2_SectionForTestcasesValues",  "DUT2_Exhaust_Time_Max", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.P1_DS1                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.P2_DS1                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS1           = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS1           = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.DC_DS1                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.NR_DS1                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS1", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.P1_DS3                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS3", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.P2_DS3                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS3", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS3           = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS3", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS3           = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS3", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.DC_DS3                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS3", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.NR_DS3                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS3", -1,"myINIfileNeW"); 
+  @sysvarMember::DUT2::Control::`Testcase.DC_DS2                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS2", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.WT_DS2                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS2", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS2          =  getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS2", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.DC_DS4                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS4", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.WT_DS4                    = getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS4", -1,"myINIfileNeW");
+  @sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS4          =  getProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS4", -1,"myINIfileNeW"); 
+}
+
+on sysvar Common::save_all_calibration_values
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Pres_Offset",@sysvarMember::DUT2::Analog_Data::Pressure.Res_Pressure_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Gal_Pres_Offset",@sysvarMember::DUT2::Analog_Data::Pressure.Gal_Pressuere_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Volumeflow_Offset",@sysvarMember::DUT2::Analog_Data::Pressure.Volume_flow_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Motor_Temp_Offset",@sysvarMember::DUT2::Analog_Data::Temperature.Motor_Temp_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Comp_Temp_Offset",@sysvarMember::DUT2::Analog_Data::Temperature.Comp_Temp_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Temp_Offset",@sysvarMember::DUT2::Analog_Data::Temperature.Res_Temp_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Hum_Offset",@sysvarMember::DUT2::Analog_Data::Humidity.Res_Humidity_Offset,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_total_iterations",@sysvarMember::DUT2::Control::`Testcase.Full_Iterations,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Initial_Preassure",@sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Final_Preassure",@sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_2,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Filling_Time",@sysvarMember::DUT2::Control::`Testcase.Max_Filling_Time,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_wait_time",@sysvarMember::DUT2::Control::`Testcase.wait_time,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Preassure_Drop_Max",@sysvarMember::DUT2::Control::`Testcase.Preassure_Drop_Max,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Exhaust_Time_Max",@sysvarMember::DUT2::Control::`Testcase.Exhaust_Time_Max,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS1",@sysvarMember::DUT2::Control::`Testcase.P1_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS1",@sysvarMember::DUT2::Control::`Testcase.P2_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS1",@sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS1",@sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS1",@sysvarMember::DUT2::Control::`Testcase.DC_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS1",@sysvarMember::DUT2::Control::`Testcase.NR_DS1,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS3",@sysvarMember::DUT2::Control::`Testcase.P1_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS3",@sysvarMember::DUT2::Control::`Testcase.P2_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS3",@sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS3",@sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS3",@sysvarMember::DUT2::Control::`Testcase.DC_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS2",@sysvarMember::DUT2::Control::`Testcase.DC_DS2,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS3",@sysvarMember::DUT2::Control::`Testcase.NR_DS3,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS2",@sysvarMember::DUT2::Control::`Testcase.WT_DS2,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS2",@sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS2,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS4",@sysvarMember::DUT2::Control::`Testcase.DC_DS4,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS4",@sysvarMember::DUT2::Control::`Testcase.WT_DS4,"myINIfileNeW");
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS4",@sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS4,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Full_Iterations
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_total_iterations",  @this,  "myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Pressure.Res_Pressure_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Pres_Offset",   @this, "myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Pressure.Gal_Pressuere_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Gal_Pres_Offset",  @this,  "myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Pressure.Volume_flow_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Volumeflow_Offset", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Temperature.Motor_Temp_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Motor_Temp_Offset", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Temperature.Comp_Temp_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Comp_Temp_Offset", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Analog_Data::Temperature.Res_Temp_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Temp_Offset", @this,"myINIfileNeW");
+}
+ 
+ on sysvar sysvarMember::DUT2::Analog_Data::Humidity.Res_Humidity_Offset
+{
+  writeProfileFloat("DUT2_SectionForMeasuredValues","DUT2_Res_Hum_Offset", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Initial_Preassure", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Stage1_Preassure_2
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Final_Preassure", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Filling_Time
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Filling_Time", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.wait_time
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_wait_time", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Preassure_Drop_Max
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Preassure_Drop_Max", @this,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Exhaust_Time_Max
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Exhaust_Time_Max",@sysvarMember::DUT2::Control::`Testcase.Exhaust_Time_Max,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.P1_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS1",@sysvarMember::DUT2::Control::`Testcase.P1_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.P2_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS1",@sysvarMember::DUT2::Control::`Testcase.P2_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS1",@sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS1",@sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.DC_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS1",@sysvarMember::DUT2::Control::`Testcase.DC_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.NR_DS1
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS1",@sysvarMember::DUT2::Control::`Testcase.NR_DS1,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.P1_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P1_DS3",@sysvarMember::DUT2::Control::`Testcase.P1_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.P2_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_P2_DS3",@sysvarMember::DUT2::Control::`Testcase.P2_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Fil_Tim_DS3",@sysvarMember::DUT2::Control::`Testcase.Max_Fil_Tim_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Exh_Tim_DS3",@sysvarMember::DUT2::Control::`Testcase.Max_Exh_Tim_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.DC_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS3",@sysvarMember::DUT2::Control::`Testcase.DC_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.DC_DS2
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS2",@sysvarMember::DUT2::Control::`Testcase.DC_DS2,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.NR_DS3
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_NR_DS3",@sysvarMember::DUT2::Control::`Testcase.NR_DS3,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.WT_DS2
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS2",@sysvarMember::DUT2::Control::`Testcase.WT_DS2,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS2
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS2",@sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS2,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.DC_DS4
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_DC_DS4",@sysvarMember::DUT2::Control::`Testcase.DC_DS4,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.WT_DS4
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_WT_DS4",@sysvarMember::DUT2::Control::`Testcase.WT_DS4,"myINIfileNeW");
+}
+
+on sysvar sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS4
+{
+  writeProfileFloat("DUT2_SectionForTestcasesValues","DUT2_Max_Pres_Var_DS4",@sysvarMember::DUT2::Control::`Testcase.Max_Pres_Var_DS4,"myINIfileNeW");
+}
